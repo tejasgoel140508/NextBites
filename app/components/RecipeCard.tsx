@@ -1,8 +1,9 @@
 import type { Recipe } from "../data/recipes";
+import Link from "next/link";
 
 export default function RecipeCard({ recipe }: { recipe: Recipe }) {
   return (
-    <article className="recipe-card">
+    <Link className="recipe-card" href={`/recipe/${recipe.id}`} aria-label={`View ${recipe.title} recipe`}>
       <div className={`recipe-art recipe-art-${recipe.accent}`} aria-hidden="true">
         <span className="recipe-emoji">{recipe.emoji}</span>
         <span className="recipe-category">{recipe.category}</span>
@@ -15,10 +16,10 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
         </div>
         <h2>{recipe.title}</h2>
         <p>{recipe.description}</p>
-        <a className="recipe-link" href="#recipes" aria-label={`View ${recipe.title} recipe`}>
+        <span className="recipe-link">
           View recipe <span aria-hidden="true">↗</span>
-        </a>
+        </span>
       </div>
-    </article>
+    </Link>
   );
 }
